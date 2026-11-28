@@ -1,0 +1,6 @@
+{
+  "name": "SQL Path — Free Self-Study SQL Course & Certification",
+  "description": "Learn SQL interactively in your browser with SQLite WebAssembly, 18 hands-on lessons, a 15-question tiered certification exam, and zero backend user storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
