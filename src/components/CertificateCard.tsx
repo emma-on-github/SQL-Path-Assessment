@@ -170,16 +170,16 @@ export function CertificateCard({
     doc.setTextColor(100, 116, 139);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);
-    doc.text('Completion Date', 86, 470, { align: 'left' });
-    doc.text('Curriculum Author', centerX, 470, { align: 'center' });
+    doc.text('Curriculum Author', 86, 470, { align: 'left' });
+    doc.text('Completion Date', centerX, 470, { align: 'center' });
     doc.text('Certificate ID', pageWidth - 86, 470, { align: 'right' });
 
     // Metadata values
     doc.setTextColor(15, 23, 42);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.text(summary.completedAt, 86, 490, { align: 'left' });
-    doc.text('Emma Hicks · SQL Path', centerX, 490, { align: 'center' });
+    doc.text('Emma Hicks · SQL Path', 86, 490, { align: 'left' });
+    doc.text(summary.completedAt, centerX, 490, { align: 'center' });
 
     doc.setFont('courier', 'bold');
     doc.setFontSize(11);
@@ -313,20 +313,20 @@ export function CertificateCard({
               )}
             </div>
 
-            <div className="pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left sm:text-center max-w-3xl mx-auto">
-              <div>
-                <div className="text-xs text-slate-500">Completion Date</div>
-                <div className="text-sm font-semibold text-slate-900 mt-0.5">
-                  {summary.completedAt}
-                </div>
-              </div>
-              <div>
+            <div className="pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left max-w-3xl mx-auto">
+              <div className="sm:text-left">
                 <div className="text-xs text-slate-500">Curriculum Author</div>
                 <div className="text-sm font-semibold text-slate-900 mt-0.5">
                   Emma Hicks · SQL Path
                 </div>
               </div>
-              <div>
+              <div className="sm:text-center">
+                <div className="text-xs text-slate-500">Completion Date</div>
+                <div className="text-sm font-semibold text-slate-900 mt-0.5">
+                  {summary.completedAt}
+                </div>
+              </div>
+              <div className="sm:text-right">
                 <div className="text-xs text-slate-500">Certificate ID</div>
                 <div className="text-sm font-mono font-semibold text-slate-900 mt-0.5 tabular-nums">
                   {summary.certificateId}
