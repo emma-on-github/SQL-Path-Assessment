@@ -36,8 +36,8 @@ export function CertificateCard({
   const displayRecipient = recipientName.trim() || 'Independent SQL Learner';
   const competencyText = COMPETENCY_SUMMARIES[level];
   const awardedTitle = isCompleteFullTier
-    ? 'SQL Path — Complete SQL Certificate'
-    : `SQL Path — ${level} SQL Certificate`;
+    ? 'SQL Path Assessment — Complete SQL Certificate'
+    : `SQL Path Assessment — ${level} SQL Certificate`;
 
   const handlePrint = () => {
     window.print();
@@ -78,8 +78,8 @@ export function CertificateCard({
     doc.setFontSize(11);
     doc.text(
       isCompleteFullTier
-        ? 'SQL PATH · ALL 3 TIERS COMPLETE'
-        : 'SQL PATH · CLIENT-SIDE ASSESSMENT',
+        ? 'SQL PATH ASSESSMENT · ALL 3 TIERS COMPLETE'
+        : 'SQL PATH ASSESSMENT · CLIENT-SIDE SQLITE',
       centerX,
       86,
       { align: 'center' }
@@ -178,7 +178,7 @@ export function CertificateCard({
     doc.setTextColor(15, 23, 42);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.text('Emma Hicks · SQL Path', 86, 490, { align: 'left' });
+    doc.text('Emma Hicks · SQL Path Assessment', 86, 490, { align: 'left' });
     doc.text(summary.completedAt, centerX, 490, { align: 'center' });
 
     doc.setFont('courier', 'bold');
@@ -197,7 +197,7 @@ export function CertificateCard({
     );
 
     const fileLabel = isCompleteFullTier ? 'Complete' : level;
-    doc.save(`SQL-Path-${fileLabel}-Certificate-${summary.certificateId}.pdf`);
+    doc.save(`SQL-Path-Assessment-${fileLabel}-Certificate-${summary.certificateId}.pdf`);
   };
 
   return (
@@ -250,8 +250,8 @@ export function CertificateCard({
               <Award className="w-4 h-4" />
               <span>
                 {isCompleteFullTier
-                  ? 'SQL Path · All 3 Tiers Complete'
-                  : 'SQL Path · Client-Side SQLite WebAssembly Assessment'}
+                  ? 'SQL Path Assessment · All 3 Tiers Complete'
+                  : 'SQL Path Assessment · Client-Side SQLite WebAssembly'}
               </span>
             </div>
 
@@ -317,7 +317,7 @@ export function CertificateCard({
               <div className="sm:text-left">
                 <div className="text-xs text-slate-500">Curriculum Author</div>
                 <div className="text-sm font-semibold text-slate-900 mt-0.5">
-                  Emma Hicks · SQL Path
+                  Emma Hicks · SQL Path Assessment
                 </div>
               </div>
               <div className="sm:text-center">

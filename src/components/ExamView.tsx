@@ -186,7 +186,7 @@ export function ExamView({
               Client-Side SQL Assessment · No Hints or Solutions
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              SQL Path Certification Exam
+              SQL Path Assessment — Certification Exam
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               Choose an exam below to test your practical SQL skills directly against the Chapter

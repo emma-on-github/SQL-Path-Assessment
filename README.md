@@ -1,4 +1,4 @@
-# SQL Path — Free Self-Study SQL Course & Certification
+# SQL Path Assessment — Free Self-Study SQL Course & Certification
 
 An interactive, privacy-first SQL learning platform and certification environment built with React, TypeScript, Tailwind CSS, and **SQLite compiled to WebAssembly (`sql.js`)**. Every query runs locally in the user's browser with zero backend user storage.
 
@@ -17,7 +17,7 @@ Created by **Emma Hicks**.
 - **Certification Exam (15 Progressive Challenges)**:
   - Choose between individual tier exams (**Beginner**, **Intermediate**, or **Advanced** — 5 challenges each, pass 4/5) or the **Full Tiered Certification Exam** (all 15 challenges).
   - Runs without hints or expected outputs and grades deterministically by comparing columns, row order, and cell values against reference SQLite outputs.
-  - Passing all three tiers in the Full Tiered Certification Exam awards the **SQL Path — Complete SQL Certificate**.
+  - Passing all three tiers in the Full Tiered Certification Exam awards the **SQL Path Assessment — Complete SQL Certificate**.
 - **On-Device PDF Certificate**:
   - Generates a printable (`window.print()`) and downloadable landscape A4 **PDF Certificate of Completion** directly in the browser using `jsPDF`, with UK `DD/MM/YYYY` completion dates, an on-device Certificate ID, and editable recipient name.
 - **Tiered SQL Cheat Sheet**:
@@ -27,7 +27,7 @@ Created by **Emma Hicks**.
 
 ## Zero-Storage UK GDPR Architecture
 
-SQL Path is designed with zero persistent tracking or backend user storage:
+SQL Path Assessment is designed with zero persistent tracking or backend user storage:
 
 - **No Browser Storage or Cookies**: Does not use `localStorage`, `sessionStorage`, IndexedDB, cookies, or third-party analytics.
 - **Temporary Page Memory Only**: Lesson progress, exam queries, scores, and optional learner names reside strictly in React component memory and clear automatically when the tab is refreshed or closed.

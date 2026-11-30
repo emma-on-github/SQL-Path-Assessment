@@ -5,7 +5,7 @@ export function PrivacyView() {
     {
       icon: Database,
       title: 'Zero Browser Storage & Zero Cookies',
-      body: 'SQL Path never writes to localStorage, sessionStorage, IndexedDB, or browser cookies. No tracking identifiers or session tokens are placed on your device.',
+      body: 'SQL Path Assessment never writes to localStorage, sessionStorage, IndexedDB, or browser cookies. No tracking identifiers or session tokens are placed on your device.',
     },
     {
       icon: Cpu,
@@ -37,8 +37,8 @@ export function PrivacyView() {
             Privacy &amp; Data Architecture
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            SQL Path is engineered from the ground up for privacy-by-design and UK GDPR
-            simplicity: by collecting, transmitting, and persisting zero personal data on any
+            SQL Path Assessment is engineered from the ground up for privacy-by-design and UK
+            GDPR simplicity: by collecting, transmitting, and persisting zero personal data on any
             server or browser storage mechanism, your learning remains entirely your own.
           </p>
         </div>

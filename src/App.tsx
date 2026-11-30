@@ -55,18 +55,18 @@ export default function App() {
   // Dynamically update document <title> to match active view and module
   useEffect(() => {
     if (activeView === 'home') {
-      document.title = 'SQL Path — Free Self-Study SQL Course & Certification';
+      document.title = 'SQL Path Assessment — Free Self-Study SQL Course & Certification';
     } else if (activeView === 'course') {
       const mod = COURSE_MODULES.find((m) => m.id === activeModuleId);
       document.title = mod
-        ? `SQL Path — Self-Study Course · ${mod.title}`
-        : 'SQL Path — Self-Study Course';
+        ? `SQL Path Assessment — Self-Study Course · ${mod.title}`
+        : 'SQL Path Assessment — Self-Study Course';
     } else if (activeView === 'exam') {
-      document.title = 'SQL Path — Certification Exam';
+      document.title = 'SQL Path Assessment — Certification Exam';
     } else if (activeView === 'cheat-sheet') {
-      document.title = 'SQL Path — Cheat Sheet';
+      document.title = 'SQL Path Assessment — Cheat Sheet';
     } else {
-      document.title = 'SQL Path — Privacy';
+      document.title = 'SQL Path Assessment — Privacy';
     }
   }, [activeView, activeModuleId]);
 
@@ -110,9 +110,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveView('home')}
-            className="text-3xl sm:text-[2rem] font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer leading-none"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer leading-none"
           >
-            SQL Path
+            SQL Path Assessment
           </button>
 
           {/* Zone 2: Navigation Links */}
@@ -226,7 +226,7 @@ export default function App() {
             </p>
           </div>
           <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-500">
-            <span>SQL Path · Created by Emma Hicks</span>
+            <span>SQL Path Assessment · Created by Emma Hicks</span>
             <span>Client-Side Execution · Zero Backend User Storage</span>
           </div>
         </div>
