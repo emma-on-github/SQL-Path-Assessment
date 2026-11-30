@@ -15,7 +15,7 @@ Created by **Emma Hicks**.
   - **Module 3 — Advanced SQL Analytics**: `ROW_NUMBER()` & `DENSE_RANK()`, partitioned running totals (`SUM() OVER`), period-over-period comparisons (`LAG()` / `LEAD()`), correlated `EXISTS` subqueries, chained multi-CTE pipelines, and revenue share analytics (`SUM() OVER ()`).
   - Includes a live **Schema & Sample Data** viewer for the pre-seeded *Chapter & Verse Books* relational database (`customers`, `products`, `orders`, `order_items`, `departments`, `employees`), a `query.sql` editor (`Tab` indent, `Ctrl/Cmd + Enter` to execute), optional hints, and automated **Query Results vs. Expected Output** validation.
 - **Certification Exam (15 Progressive Challenges)**:
-  - Choose between individual tier exams (**Beginner**, **Intermediate**, or **Advanced** — 5 challenges each, pass 4/5) or the **Full Tiered Certification Exam** (all 15 challenges).
+  - Choose between individual tier exams (**Beginner**, **Intermediate**, or **Advanced** — 5 challenges each, pass 3/5) or the **Full Tiered Certification Exam** (all 15 challenges).
   - Runs without hints or expected outputs and grades deterministically by comparing columns, row order, and cell values against reference SQLite outputs.
   - Passing all three tiers in the Full Tiered Certification Exam awards the **SQL Path Assessment — Complete SQL Certificate**.
 - **On-Device PDF Certificate**:

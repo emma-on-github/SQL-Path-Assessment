@@ -14,7 +14,7 @@ const COMPETENCY_SUMMARIES: Record<SkillLevel, string> = {
   Intermediate:
     'Demonstrated intermediate proficiency in multi-table relational querying, including INNER JOIN and LEFT JOIN anti-join patterns, conditional branching with CASE WHEN, scalar subqueries, and Common Table Expressions (WITH / CTEs).',
   Advanced:
-    'Demonstrated advanced analytical SQL mastery across window ranking functions (ROW_NUMBER & DENSE_RANK), partitioned running totals, period-over-period comparisons (LAG & LEAD), correlated EXISTS subqueries, and multi-CTE analytical reporting.',
+    'Demonstrated advanced analytical SQL mastery across window ranking functions (ROW_NUMBER), partitioned running totals, period-over-period comparisons (LAG), correlated EXISTS subqueries, and multi-CTE analytical reporting.',
 };
 
 const FULL_CURRICULUM_LINE_1 =

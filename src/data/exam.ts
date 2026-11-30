@@ -8,7 +8,7 @@ import {
 
 export const EXAM_QUESTIONS: ExamQuestion[] = [
   // =========================================================================
-  // Q1–Q5: BEGINNER BAND
+  // BEGINNER BAND
   // =========================================================================
   {
     id: 'exam-q1',
@@ -16,10 +16,12 @@ export const EXAM_QUESTIONS: ExamQuestion[] = [
     band: 'Beginner',
     topic: 'SELECT & Column Filtering',
     activeTables: ['customers'],
+    expectedColumns: ['customer_id', 'full_name', 'country'],
     prompt:
       'Retrieve customer_id, full_name, and country for all customers from the customers table, ordered by customer_id ascending.',
     starterQuery: `SELECT
-  -- Specify columns here
+  customer_id
+  -- Also add full_name and country
 FROM customers
 ORDER BY customer_id ASC;`,
     solutionQuery: `SELECT
@@ -33,18 +35,19 @@ ORDER BY customer_id ASC;`,
     id: 'exam-q2',
     number: 2,
     band: 'Beginner',
-    topic: 'WHERE Compound Conditions (AND / OR / IN)',
+    topic: 'WHERE Compound Conditions (IN & AND)',
     activeTables: ['products'],
+    expectedColumns: ['product_id', 'title', 'category', 'price'],
     prompt:
-      'Return product_id, title, category, and price from products where category is IN (\'Data & Tech\', \'Science\') AND (price <= 30.00 OR stock_qty >= 40), ordered by product_id ASC.',
+      'Return product_id, title, category, and price from products where category is IN (\'Fiction\', \'Science\') AND price <= 25.00, ordered by product_id ASC.',
     starterQuery: `SELECT product_id, title, category, price
 FROM products
-WHERE
+-- Add WHERE condition for category and price
 ORDER BY product_id ASC;`,
     solutionQuery: `SELECT product_id, title, category, price
 FROM products
-WHERE category IN ('Data & Tech', 'Science')
-  AND (price <= 30.00 OR stock_qty >= 40)
+WHERE category IN ('Fiction', 'Science')
+  AND price <= 25.00
 ORDER BY product_id ASC;`,
   },
   {
@@ -53,16 +56,17 @@ ORDER BY product_id ASC;`,
     band: 'Beginner',
     topic: 'LIKE Pattern Matching',
     activeTables: ['products'],
+    expectedColumns: ['product_id', 'title', 'author'],
     prompt:
-      'Find all books whose title contains the word "of" (case-insensitive via LIKE \'%of%\') OR whose author starts with "Elena". Return product_id, title, and author ordered by product_id ASC.',
+      'Find all books whose author starts with \'Elena\' OR whose title contains \'Maps\' (using LIKE). Return product_id, title, and author ordered by product_id ASC.',
     starterQuery: `SELECT product_id, title, author
 FROM products
-WHERE
+-- Add WHERE condition with LIKE and OR
 ORDER BY product_id ASC;`,
     solutionQuery: `SELECT product_id, title, author
 FROM products
-WHERE title LIKE '%of%'
-   OR author LIKE 'Elena%'
+WHERE author LIKE 'Elena%'
+   OR title LIKE '%Maps%'
 ORDER BY product_id ASC;`,
   },
   {
@@ -71,11 +75,12 @@ ORDER BY product_id ASC;`,
     band: 'Beginner',
     topic: 'ORDER BY & LIMIT',
     activeTables: ['products'],
+    expectedColumns: ['title', 'category', 'price'],
     prompt:
-      'Return the 3 cheapest books in the products table. Show title, category, and price, ordered by price ASC and product_id ASC.',
+      'Return the 3 cheapest books in the products table. Show title, category, and price, ordered by price ASC, product_id ASC.',
     starterQuery: `SELECT title, category, price
 FROM products
-`,
+-- Add ORDER BY and LIMIT 3;`,
     solutionQuery: `SELECT title, category, price
 FROM products
 ORDER BY price ASC, product_id ASC
@@ -85,52 +90,54 @@ LIMIT 3;`,
     id: 'exam-q5',
     number: 5,
     band: 'Beginner',
-    topic: 'GROUP BY with COUNT / SUM / AVG',
+    topic: 'GROUP BY with COUNT & SUM',
     activeTables: ['employees'],
+    expectedColumns: ['dept_id', 'headcount', 'total_salary'],
     prompt:
-      'Summarise the employees table by dept_id. Return dept_id, headcount (COUNT(*)), total_salary (SUM(salary)), and avg_salary (ROUND(AVG(salary), 2)), ordered by dept_id ASC.',
+      'Summarise the employees table by dept_id. Return dept_id, COUNT(*) AS headcount, and SUM(salary) AS total_salary, ordered by dept_id ASC.',
     starterQuery: `SELECT
   dept_id,
   COUNT(*) AS headcount
+  -- Add SUM(salary) AS total_salary
 FROM employees
 GROUP BY dept_id
 ORDER BY dept_id ASC;`,
     solutionQuery: `SELECT
   dept_id,
   COUNT(*) AS headcount,
-  SUM(salary) AS total_salary,
-  ROUND(AVG(salary), 2) AS avg_salary
+  SUM(salary) AS total_salary
 FROM employees
 GROUP BY dept_id
 ORDER BY dept_id ASC;`,
   },
 
   // =========================================================================
-  // Q6–Q10: INTERMEDIATE BAND
+  // INTERMEDIATE BAND
   // =========================================================================
   {
     id: 'exam-q6',
     number: 6,
     band: 'Intermediate',
-    topic: 'Multi-Table INNER JOIN',
-    activeTables: ['customers', 'orders', 'order_items'],
+    topic: 'INNER JOIN & GROUP BY',
+    activeTables: ['customers', 'orders'],
+    expectedColumns: ['customer_id', 'full_name', 'completed_orders'],
     prompt:
-      'Join customers, orders, and order_items to calculate total completed spend per customer. Return c.customer_id, c.full_name, and ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_spend for orders with status = \'Completed\', ordered by total_spend DESC, c.customer_id ASC.',
+      'Join customers (c) and orders (o) to count Completed orders per customer. Return c.customer_id, c.full_name, and COUNT(o.order_id) AS completed_orders where o.status = \'Completed\', ordered by completed_orders DESC, c.customer_id ASC.',
     starterQuery: `SELECT
   c.customer_id,
   c.full_name
+  -- Add COUNT(o.order_id) AS completed_orders
 FROM customers c
-`,
+-- Join orders o, filter o.status = 'Completed', GROUP BY, and ORDER BY;`,
     solutionQuery: `SELECT
   c.customer_id,
   c.full_name,
-  ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_spend
+  COUNT(o.order_id) AS completed_orders
 FROM customers c
 INNER JOIN orders o ON c.customer_id = o.customer_id
-INNER JOIN order_items oi ON o.order_id = oi.order_id
 WHERE o.status = 'Completed'
 GROUP BY c.customer_id, c.full_name
-ORDER BY total_spend DESC, c.customer_id ASC;`,
+ORDER BY completed_orders DESC, c.customer_id ASC;`,
   },
   {
     id: 'exam-q7',
@@ -138,11 +145,13 @@ ORDER BY total_spend DESC, c.customer_id ASC;`,
     band: 'Intermediate',
     topic: 'LEFT JOIN with IS NULL',
     activeTables: ['products', 'order_items'],
+    expectedColumns: ['product_id', 'title', 'price'],
     prompt:
       'Identify all products that have never appeared in any order_items record. Return p.product_id, p.title, and p.price ordered by p.product_id ASC.',
     starterQuery: `SELECT p.product_id, p.title, p.price
 FROM products p
-`,
+-- LEFT JOIN order_items oi and filter WHERE oi.item_id IS NULL
+ORDER BY p.product_id ASC;`,
     solutionQuery: `SELECT p.product_id, p.title, p.price
 FROM products p
 LEFT JOIN order_items oi ON p.product_id = oi.product_id
@@ -155,12 +164,14 @@ ORDER BY p.product_id ASC;`,
     band: 'Intermediate',
     topic: 'Conditional Logic with CASE WHEN',
     activeTables: ['orders'],
+    expectedColumns: ['order_id', 'status', 'shipping_cost', 'shipping_tier'],
     prompt:
-      'For every order in orders, return order_id, status, shipping_cost, and a shipping_tier column: "Free" when shipping_cost = 0, "Domestic" when shipping_cost <= 4.50, and "International" otherwise. Order by order_id ASC.',
+      'For every order in orders, return order_id, status, shipping_cost, and a shipping_tier column: \'Free\' when shipping_cost = 0, \'Domestic\' when shipping_cost <= 4.50, and \'International\' otherwise. Order by order_id ASC.',
     starterQuery: `SELECT
   order_id,
   status,
   shipping_cost
+  -- Add CASE ... END AS shipping_tier
 FROM orders
 ORDER BY order_id ASC;`,
     solutionQuery: `SELECT
@@ -179,15 +190,14 @@ ORDER BY order_id ASC;`,
     id: 'exam-q9',
     number: 9,
     band: 'Intermediate',
-    topic: 'Scalar & List Subqueries',
+    topic: 'Scalar Subquery',
     activeTables: ['employees'],
+    expectedColumns: ['emp_id', 'full_name', 'dept_id', 'salary'],
     prompt:
-      'Find all employees whose salary is strictly below the average salary of the Engineering department (dept_id = 1). Return emp_id, full_name, dept_id, and salary ordered by salary DESC, emp_id ASC.',
+      'Find all employees whose salary is strictly below (<) the average salary of Engineering (dept_id = 1). Return emp_id, full_name, dept_id, and salary ordered by salary DESC, emp_id ASC.',
     starterQuery: `SELECT emp_id, full_name, dept_id, salary
 FROM employees
-WHERE salary < (
-  -- Subquery here
-)
+-- Add WHERE salary < (subquery for AVG(salary) in dept_id = 1)
 ORDER BY salary DESC, emp_id ASC;`,
     solutionQuery: `SELECT emp_id, full_name, dept_id, salary
 FROM employees
@@ -204,8 +214,9 @@ ORDER BY salary DESC, emp_id ASC;`,
     band: 'Intermediate',
     topic: 'Common Table Expression (WITH / CTE)',
     activeTables: ['orders', 'order_items'],
+    expectedColumns: ['order_id', 'order_date', 'items_total'],
     prompt:
-      'Using a CTE named order_values, calculate items_total (ROUND(SUM(quantity * unit_price), 2)) for each order_id, then return order_id, order_date, items_total, and ROUND(items_total + shipping_cost, 2) AS grand_total for orders where status = \'Completed\' and (items_total + shipping_cost) >= 60.00, ordered by grand_total DESC, order_id ASC.',
+      'Using the order_values CTE provided, return o.order_id, o.order_date, and ov.items_total for orders where o.status = \'Completed\' AND ov.items_total >= 50.00, ordered by ov.items_total DESC, o.order_id ASC.',
     starterQuery: `WITH order_values AS (
   SELECT
     order_id,
@@ -216,9 +227,10 @@ ORDER BY salary DESC, emp_id ASC;`,
 SELECT
   o.order_id,
   o.order_date
+  -- Also include ov.items_total
 FROM orders o
 INNER JOIN order_values ov ON o.order_id = ov.order_id
-`,
+-- Filter for Completed orders with items_total >= 50.00 and ORDER BY;`,
     solutionQuery: `WITH order_values AS (
   SELECT
     order_id,
@@ -229,40 +241,40 @@ INNER JOIN order_values ov ON o.order_id = ov.order_id
 SELECT
   o.order_id,
   o.order_date,
-  ov.items_total,
-  ROUND(ov.items_total + o.shipping_cost, 2) AS grand_total
+  ov.items_total
 FROM orders o
 INNER JOIN order_values ov ON o.order_id = ov.order_id
 WHERE o.status = 'Completed'
-  AND (ov.items_total + o.shipping_cost) >= 60.00
-ORDER BY grand_total DESC, o.order_id ASC;`,
+  AND ov.items_total >= 50.00
+ORDER BY ov.items_total DESC, o.order_id ASC;`,
   },
 
   // =========================================================================
-  // Q11–Q15: ADVANCED BAND
+  // ADVANCED BAND
   // =========================================================================
   {
     id: 'exam-q11',
     number: 11,
     band: 'Advanced',
-    topic: 'Ranking Window Functions (ROW_NUMBER / DENSE_RANK)',
+    topic: 'Ranking Window Function (ROW_NUMBER)',
     activeTables: ['products'],
+    expectedColumns: ['category', 'title', 'price', 'category_rank'],
     prompt:
-      'Rank all books within each category by price descending using DENSE_RANK() AS category_rank (and ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC, product_id ASC) AS row_num). Return category, title, price, category_rank, and row_num ordered by category ASC, row_num ASC.',
+      'Rank all books within each category by price descending using ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC, product_id ASC) AS category_rank. Return category, title, price, and category_rank ordered by category ASC, category_rank ASC.',
     starterQuery: `SELECT
   category,
   title,
   price
+  -- Add ROW_NUMBER() OVER (...) AS category_rank
 FROM products
 ORDER BY category ASC, price DESC, product_id ASC;`,
     solutionQuery: `SELECT
   category,
   title,
   price,
-  DENSE_RANK() OVER (PARTITION BY category ORDER BY price DESC) AS category_rank,
-  ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC, product_id ASC) AS row_num
+  ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC, product_id ASC) AS category_rank
 FROM products
-ORDER BY category ASC, row_num ASC;`,
+ORDER BY category ASC, category_rank ASC;`,
   },
   {
     id: 'exam-q12',
@@ -270,8 +282,9 @@ ORDER BY category ASC, row_num ASC;`,
     band: 'Advanced',
     topic: 'Partitioned Running Totals',
     activeTables: ['orders', 'order_items'],
+    expectedColumns: ['customer_id', 'order_id', 'order_date', 'items_total', 'running_total'],
     prompt:
-      'For all Completed orders, compute each order\'s items_total and the customer\'s cumulative running_total (SUM(items_total) OVER (PARTITION BY customer_id ORDER BY order_date ASC, order_id ASC)). Return customer_id, order_id, order_date, items_total, and running_total (rounded to 2 decimals), ordered by customer_id ASC, order_date ASC, order_id ASC.',
+      'Using the completed_orders CTE provided, add each customer\'s cumulative running_total using SUM(items_total) OVER (PARTITION BY customer_id ORDER BY order_date ASC, order_id ASC). Return customer_id, order_id, order_date, items_total, and running_total ordered by customer_id ASC, order_date ASC, order_id ASC.',
     starterQuery: `WITH completed_orders AS (
   SELECT
     o.customer_id,
@@ -288,6 +301,7 @@ SELECT
   order_id,
   order_date,
   items_total
+  -- Add SUM(items_total) OVER (...) AS running_total
 FROM completed_orders
 ORDER BY customer_id ASC, order_date ASC, order_id ASC;`,
     solutionQuery: `WITH completed_orders AS (
@@ -306,10 +320,10 @@ SELECT
   order_id,
   order_date,
   items_total,
-  ROUND(SUM(items_total) OVER (
+  SUM(items_total) OVER (
     PARTITION BY customer_id
     ORDER BY order_date ASC, order_id ASC
-  ), 2) AS running_total
+  ) AS running_total
 FROM completed_orders
 ORDER BY customer_id ASC, order_date ASC, order_id ASC;`,
   },
@@ -317,10 +331,11 @@ ORDER BY customer_id ASC, order_date ASC, order_id ASC;`,
     id: 'exam-q13',
     number: 13,
     band: 'Advanced',
-    topic: 'Period-over-Period Comparison (LAG / LEAD)',
+    topic: 'Period-over-Period Comparison (LAG)',
     activeTables: ['orders', 'order_items'],
+    expectedColumns: ['order_month', 'monthly_revenue', 'prev_month_revenue'],
     prompt:
-      'Compute monthly Completed order revenue (substr(o.order_date, 1, 7) AS order_month). Return order_month, monthly_revenue, prev_month_revenue (using LAG), and next_month_revenue (using LEAD), ordered by order_month ASC.',
+      'Using the monthly CTE provided, return order_month, monthly_revenue, and prev_month_revenue using LAG(monthly_revenue) OVER (ORDER BY order_month ASC), ordered by order_month ASC.',
     starterQuery: `WITH monthly AS (
   SELECT
     substr(o.order_date, 1, 7) AS order_month,
@@ -333,6 +348,7 @@ ORDER BY customer_id ASC, order_date ASC, order_id ASC;`,
 SELECT
   order_month,
   monthly_revenue
+  -- Add LAG(monthly_revenue) OVER (...) AS prev_month_revenue
 FROM monthly
 ORDER BY order_month ASC;`,
     solutionQuery: `WITH monthly AS (
@@ -347,8 +363,7 @@ ORDER BY order_month ASC;`,
 SELECT
   order_month,
   monthly_revenue,
-  LAG(monthly_revenue) OVER (ORDER BY order_month ASC) AS prev_month_revenue,
-  LEAD(monthly_revenue) OVER (ORDER BY order_month ASC) AS next_month_revenue
+  LAG(monthly_revenue) OVER (ORDER BY order_month ASC) AS prev_month_revenue
 FROM monthly
 ORDER BY order_month ASC;`,
   },
@@ -357,17 +372,16 @@ ORDER BY order_month ASC;`,
     number: 14,
     band: 'Advanced',
     topic: 'Correlated EXISTS Subquery',
-    activeTables: ['customers', 'orders', 'order_items', 'products'],
+    activeTables: ['customers', 'orders'],
+    expectedColumns: ['customer_id', 'full_name', 'country'],
     prompt:
-      'Use a correlated EXISTS subquery to find all customers who have purchased at least one book in the \'Data & Tech\' category (excluding Cancelled orders). Return c.customer_id, c.full_name, and c.country ordered by c.customer_id ASC.',
+      'Use a correlated EXISTS subquery to find all customers who have placed at least one \'Completed\' order in orders. Return c.customer_id, c.full_name, and c.country ordered by c.customer_id ASC.',
     starterQuery: `SELECT
   c.customer_id,
   c.full_name,
   c.country
 FROM customers c
-WHERE EXISTS (
-  -- Correlated check here
-)
+-- Add WHERE EXISTS (...) checking orders for o.customer_id = c.customer_id and o.status = 'Completed'
 ORDER BY c.customer_id ASC;`,
     solutionQuery: `SELECT
   c.customer_id,
@@ -377,11 +391,8 @@ FROM customers c
 WHERE EXISTS (
   SELECT 1
   FROM orders o
-  INNER JOIN order_items oi ON o.order_id = oi.order_id
-  INNER JOIN products p ON oi.product_id = p.product_id
   WHERE o.customer_id = c.customer_id
-    AND o.status != 'Cancelled'
-    AND p.category = 'Data & Tech'
+    AND o.status = 'Completed'
 )
 ORDER BY c.customer_id ASC;`,
   },
@@ -391,8 +402,16 @@ ORDER BY c.customer_id ASC;`,
     band: 'Advanced',
     topic: 'Multi-CTE Analytical Report',
     activeTables: ['customers', 'orders', 'order_items'],
+    expectedColumns: [
+      'customer_id',
+      'full_name',
+      'loyalty_tier',
+      'order_count',
+      'total_spend',
+      'combined_repeat_spend',
+    ],
     prompt:
-      'Build a multi-CTE analytical report of repeat customers (customers with at least 2 non-cancelled orders). First compute valid_orders (excluding Cancelled orders), then summarise repeat customers in customer_summary (HAVING COUNT(vo.order_id) >= 2), and finally return customer_id, full_name, loyalty_tier, order_count, total_spend (ROUND to 2 decimals), and spend_pct (ROUND(100.0 * total_spend / SUM(total_spend) OVER (), 2)) ordered by total_spend DESC, customer_id ASC.',
+      'Using the valid_orders and customer_summary CTEs provided, return customer_id, full_name, loyalty_tier, order_count, total_spend, and SUM(total_spend) OVER () AS combined_repeat_spend, ordered by total_spend DESC, customer_id ASC.',
     starterQuery: `WITH valid_orders AS (
   SELECT
     o.customer_id,
@@ -421,6 +440,7 @@ SELECT
   loyalty_tier,
   order_count,
   total_spend
+  -- Add SUM(total_spend) OVER () AS combined_repeat_spend
 FROM customer_summary
 ORDER BY total_spend DESC, customer_id ASC;`,
     solutionQuery: `WITH valid_orders AS (
@@ -451,7 +471,7 @@ SELECT
   loyalty_tier,
   order_count,
   total_spend,
-  ROUND(100.0 * total_spend / SUM(total_spend) OVER (), 2) AS spend_pct
+  SUM(total_spend) OVER () AS combined_repeat_spend
 FROM customer_summary
 ORDER BY total_spend DESC, customer_id ASC;`,
   },
@@ -490,9 +510,9 @@ export function gradeExamEvaluations(
   let awardedLevel: SkillLevel | null = null;
 
   if (examTrack === 'full') {
-    beginnerPassed = beginnerScore >= 4;
-    intermediatePassed = beginnerPassed && intermediateScore >= 4;
-    advancedPassed = intermediatePassed && advancedScore >= 4;
+    beginnerPassed = beginnerScore >= 3;
+    intermediatePassed = beginnerPassed && intermediateScore >= 3;
+    advancedPassed = intermediatePassed && advancedScore >= 3;
 
     if (advancedPassed) {
       awardedLevel = 'Advanced';
@@ -502,13 +522,13 @@ export function gradeExamEvaluations(
       awardedLevel = 'Beginner';
     }
   } else if (examTrack === 'Beginner') {
-    beginnerPassed = beginnerScore >= 4;
+    beginnerPassed = beginnerScore >= 3;
     awardedLevel = beginnerPassed ? 'Beginner' : null;
   } else if (examTrack === 'Intermediate') {
-    intermediatePassed = intermediateScore >= 4;
+    intermediatePassed = intermediateScore >= 3;
     awardedLevel = intermediatePassed ? 'Intermediate' : null;
   } else if (examTrack === 'Advanced') {
-    advancedPassed = advancedScore >= 4;
+    advancedPassed = advancedScore >= 3;
     awardedLevel = advancedPassed ? 'Advanced' : null;
   }
 

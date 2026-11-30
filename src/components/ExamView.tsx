@@ -38,25 +38,25 @@ const EXAM_OPTIONS: ExamOption[] = [
   {
     track: 'Beginner',
     title: 'Beginner SQL Exam',
-    subtitle: '5 Challenges · Pass 4/5 for Beginner SQL Certificate',
+    subtitle: '5 Challenges · Pass 3/5 for Beginner SQL Certificate',
     description:
-      'Covers SELECT column filtering, compound WHERE logic (AND, OR, IN), LIKE pattern matching, ORDER BY & LIMIT, and GROUP BY aggregations.',
+      'Covers SELECT column filtering, WHERE logic (IN & AND), LIKE pattern matching, ORDER BY & LIMIT, and GROUP BY with COUNT & SUM.',
     challengeCount: 5,
   },
   {
     track: 'Intermediate',
     title: 'Intermediate SQL Exam',
-    subtitle: '5 Challenges · Pass 4/5 for Intermediate SQL Certificate',
+    subtitle: '5 Challenges · Pass 3/5 for Intermediate SQL Certificate',
     description:
-      'Covers multi-table INNER JOINs, LEFT JOIN with IS NULL, CASE WHEN conditional logic, scalar subqueries, and WITH Common Table Expressions.',
+      'Covers INNER JOIN & GROUP BY, LEFT JOIN with IS NULL, CASE WHEN conditional logic, scalar subqueries, and WITH Common Table Expressions.',
     challengeCount: 5,
   },
   {
     track: 'Advanced',
     title: 'Advanced SQL Exam',
-    subtitle: '5 Challenges · Pass 4/5 for Advanced SQL Certificate',
+    subtitle: '5 Challenges · Pass 3/5 for Advanced SQL Certificate',
     description:
-      'Covers ROW_NUMBER & DENSE_RANK window functions, partitioned running totals, LAG / LEAD comparisons, correlated EXISTS, and multi-CTE reports.',
+      'Covers ROW_NUMBER window ranking, partitioned running totals, LAG period comparisons, correlated EXISTS, and multi-CTE analytical reports.',
     challengeCount: 5,
   },
   {
@@ -385,6 +385,12 @@ export function ExamView({
               <p className="text-base font-medium text-slate-900 leading-relaxed">
                 {activeQuestion.prompt}
               </p>
+              <div className="pt-1 text-xs text-slate-600">
+                <span className="font-semibold text-slate-700">Expected columns: </span>
+                <span className="font-mono text-slate-800">
+                  {activeQuestion.expectedColumns.join(', ')}
+                </span>
+              </div>
             </article>
 
             <SqlSandbox
@@ -460,7 +466,7 @@ export function ExamView({
       passed: summary.beginnerPassed,
       moduleId: 1,
       moduleLabel: 'Module 1: Beginner SQL Foundations',
-      requirement: 'Requires 4/5',
+      requirement: 'Requires 3/5',
     },
     {
       band: 'Intermediate' as const,
@@ -469,7 +475,7 @@ export function ExamView({
       passed: summary.intermediatePassed,
       moduleId: 2,
       moduleLabel: 'Module 2: Intermediate SQL Queries',
-      requirement: summary.examTrack === 'full' ? 'Requires Beginner + 4/5' : 'Requires 4/5',
+      requirement: summary.examTrack === 'full' ? 'Requires Beginner + 3/5' : 'Requires 3/5',
     },
     {
       band: 'Advanced' as const,
@@ -478,7 +484,7 @@ export function ExamView({
       passed: summary.advancedPassed,
       moduleId: 3,
       moduleLabel: 'Module 3: Advanced SQL Analytics',
-      requirement: summary.examTrack === 'full' ? 'Requires Intermediate + 4/5' : 'Requires 4/5',
+      requirement: summary.examTrack === 'full' ? 'Requires Intermediate + 3/5' : 'Requires 3/5',
     },
   ];
 
@@ -520,7 +526,7 @@ export function ExamView({
             <p className="text-sm text-slate-600 max-w-2xl">
               {summary.awardedLevel
                 ? 'Your Certificate has been generated on-device below. You can update your name, print it, or download a PDF copy before closing this tab.'
-                : 'You did not reach the 4/5 threshold for this exam. Review the recommended Self-Study module below and retake the exam anytime.'}
+                : 'You did not reach the 3/5 threshold for this exam. Review the recommended Self-Study module below and retake the exam anytime.'}
             </p>
           </div>
 

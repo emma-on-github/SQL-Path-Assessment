@@ -63,6 +63,7 @@ export interface ExamQuestion {
   band: SkillLevel;
   topic: string;
   activeTables: string[];
+  expectedColumns: string[];
   prompt: string;
   starterQuery: string;
   solutionQuery: string;
