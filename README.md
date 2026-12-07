@@ -18,8 +18,9 @@ Created by **Emma Hicks**.
   - Choose between individual tier exams (**Beginner**, **Intermediate**, or **Advanced** — 5 challenges each, pass 3/5) or the **Full Tiered Certification Exam** (all 15 challenges).
   - Runs without hints or expected outputs and grades deterministically by comparing columns, row order, and cell values against reference SQLite outputs.
   - Passing all three tiers in the Full Tiered Certification Exam awards the **SQL Path Assessment — Complete SQL Certificate**.
-- **On-Device PDF Certificate**:
+- **On-Device PDF Completion Certificate**:
   - Generates a printable (`window.print()`) and downloadable landscape A4 **PDF Certificate of Completion** directly in the browser using `jsPDF`, with UK `DD/MM/YYYY` completion dates, an on-device Certificate ID, and editable recipient name.
+  - Each certificate clearly states that it is an **informal educational completion record** for self-study practice and is **not a recognised qualification or credential**.
 - **Tiered SQL Cheat Sheet**:
   - Copy-ready syntax patterns organised into **Beginner**, **Intermediate**, and **Advanced** tabs alongside an 8-step **SQL Clause Execution Order** reference (`FROM` → `JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`).
 

@@ -62,12 +62,12 @@ export function SqlSandbox({
 
   return (
     <div className="space-y-4">
-      {/* Editor Card */}
-      <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-900">
-        <div className="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      {/* Editorial Studio SQL Editor */}
+      <div className="border border-stone-300 rounded-lg overflow-hidden bg-stone-900">
+        <div className="px-4 py-2.5 bg-stone-950 border-b border-stone-800 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono font-medium text-slate-200">query.sql</span>
-            <span className="text-xs text-slate-400 hidden sm:inline">
+            <span className="text-[13px] font-mono font-medium text-stone-200">query.sql</span>
+            <span className="text-[13px] text-stone-400 hidden sm:inline">
               Tab to indent · Ctrl/Cmd + Enter to run
             </span>
           </div>
@@ -77,28 +77,28 @@ export function SqlSandbox({
               <button
                 type="button"
                 onClick={() => setHintOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-stone-200 bg-stone-800 hover:bg-stone-700 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
-                {hintOpen ? 'Hide Hint' : 'Show Hint'}
+                <span>{hintOpen ? 'Hide Hint' : 'Show Hint'}</span>
               </button>
             )}
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-stone-200 bg-stone-800 hover:bg-stone-700 transition-colors cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Reset Query
+              <span>Reset Query</span>
             </button>
             <button
               type="button"
               disabled={!engineReady || isRunning}
               onClick={onRun}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-[13px] font-semibold text-white bg-blue-800 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap"
             >
               <Play className="w-3.5 h-3.5" />
-              {isRunning ? 'Running…' : runLabel}
+              <span>{isRunning ? 'Running…' : runLabel}</span>
             </button>
           </div>
         </div>
@@ -111,17 +111,15 @@ export function SqlSandbox({
           spellCheck={false}
           aria-label="SQL query editor"
           rows={9}
-          className="sql-editor w-full p-4 bg-slate-900 text-slate-100 text-sm leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 resize-y"
+          className="sql-editor w-full p-4 bg-stone-900 text-stone-100 text-[15px] leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 resize-y"
           placeholder="Write your SQL query here..."
         />
       </div>
 
       {/* Optional Hint Disclosure */}
       {hint && hintOpen && (
-        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm leading-relaxed">
-          <span className="font-semibold block text-xs uppercase tracking-wide text-amber-800 mb-1">
-            Hint
-          </span>
+        <div className="p-4 rounded-md bg-[#F5F2EB] border border-stone-300 text-stone-800 text-[15px] leading-relaxed">
+          <span className="font-semibold block text-[13px] text-stone-900 mb-1">Hint</span>
           {hint}
         </div>
       )}
@@ -129,16 +127,16 @@ export function SqlSandbox({
       {/* Validation Feedback Banner */}
       {validation && (
         <div
-          className={`p-3.5 rounded-xl border flex items-start gap-2.5 text-sm ${
+          className={`p-4 rounded-md border flex items-start gap-2.5 text-[15px] ${
             validation.passed
               ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
               : 'bg-rose-50 border-rose-200 text-rose-950'
           }`}
         >
           {validation.passed ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-1" />
           ) : (
-            <XCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
+            <XCircle className="w-4 h-4 text-rose-700 shrink-0 mt-1" />
           )}
           <div>
             <span className="font-semibold mr-1.5">

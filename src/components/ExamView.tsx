@@ -6,6 +6,7 @@ import {
   Award,
   CheckCircle2,
   ClipboardCheck,
+  Info,
   RotateCcw,
   ShieldCheck,
   XCircle,
@@ -38,7 +39,7 @@ const EXAM_OPTIONS: ExamOption[] = [
   {
     track: 'Beginner',
     title: 'Beginner SQL Exam',
-    subtitle: '5 Challenges · Pass 3/5 for Beginner SQL Certificate',
+    subtitle: '5 Challenges · Pass 3/5 for Beginner Completion Record',
     description:
       'Covers SELECT column filtering, WHERE logic (IN & AND), LIKE pattern matching, ORDER BY & LIMIT, and GROUP BY with COUNT & SUM.',
     challengeCount: 5,
@@ -46,7 +47,7 @@ const EXAM_OPTIONS: ExamOption[] = [
   {
     track: 'Intermediate',
     title: 'Intermediate SQL Exam',
-    subtitle: '5 Challenges · Pass 3/5 for Intermediate SQL Certificate',
+    subtitle: '5 Challenges · Pass 3/5 for Intermediate Completion Record',
     description:
       'Covers INNER JOIN & GROUP BY, LEFT JOIN with IS NULL, CASE WHEN conditional logic, scalar subqueries, and WITH Common Table Expressions.',
     challengeCount: 5,
@@ -54,17 +55,17 @@ const EXAM_OPTIONS: ExamOption[] = [
   {
     track: 'Advanced',
     title: 'Advanced SQL Exam',
-    subtitle: '5 Challenges · Pass 3/5 for Advanced SQL Certificate',
+    subtitle: '5 Challenges · Pass 3/5 for Advanced Completion Record',
     description:
       'Covers ROW_NUMBER window ranking, partitioned running totals, LAG period comparisons, correlated EXISTS, and multi-CTE analytical reports.',
     challengeCount: 5,
   },
   {
     track: 'full',
-    title: 'Full Tiered Certification Exam',
+    title: 'Full Tiered Practice Exam',
     subtitle: '15 Challenges · All 3 Levels',
     description:
-      'Assesses Beginner, Intermediate, and Advanced SQL sequentially and unlocks your highest earned Certificate (up to the Complete SQL Certificate for passing all 3 tiers).',
+      'Assesses Beginner, Intermediate, and Advanced SQL sequentially and unlocks your highest informal completion certificate (up to the Complete SQL Certificate for passing all 3 tiers).',
     challengeCount: 15,
   },
 ];
@@ -172,7 +173,7 @@ export function ExamView({
   };
 
   // =========================================================================
-  // PHASE 1: START SCREEN (SINGLE VERTICAL LIST OF EXAMS, NO Q1-Q5 LABELS)
+  // PHASE 1: START SCREEN (SINGLE VERTICAL LIST OF EXAMS)
   // =========================================================================
   if (phase === 'start') {
     const selectedOption =
@@ -180,23 +181,39 @@ export function ExamView({
 
     return (
       <div className="max-w-3xl mx-auto space-y-6">
-        <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-          <div className="space-y-2">
-            <div className="text-xs font-semibold text-blue-700">
-              Client-Side SQL Assessment · No Hints or Solutions
+        <section className="bg-white border border-stone-200 rounded-lg p-7 sm:p-10 space-y-7">
+          <div className="space-y-2.5 pb-5 border-b border-stone-200">
+            <div className="text-[13px] font-semibold text-blue-900">
+              Client-Side SQL Practice Assessment · No Hints or Solutions
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              SQL Path Assessment — Certification Exam
+            <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 tracking-tight text-balance">
+              SQL Path Assessment — Practice Exam
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Choose an exam below to test your practical SQL skills directly against the Chapter
-              &amp; Verse Books SQLite database in your browser.
+            <p className="text-base text-stone-600 leading-relaxed">
+              Choose an exam track below to test your practical SQL skills directly against the
+              Chapter &amp; Verse Books SQLite database in your browser.
             </p>
           </div>
 
+          {/* Explicit Informal Completion Record Disclosure */}
+          <div className="p-4 rounded-md bg-[#F5F2EB] border border-stone-300/80 flex items-start gap-3">
+            <Info className="w-4 h-4 text-blue-900 shrink-0 mt-1" />
+            <div className="text-sm text-stone-700 leading-relaxed">
+              <span className="font-semibold text-stone-900">
+                Informal Educational Record Only:
+              </span>{' '}
+              Any certificate generated upon passing is an informal educational completion record
+              for self-study practice and is{' '}
+              <span className="font-semibold text-stone-900">
+                not a recognised qualification or credential
+              </span>
+              .
+            </div>
+          </div>
+
           {/* Single Vertical List of Exam Choices */}
-          <div className="space-y-3" role="radiogroup" aria-label="Choose certification exam">
-            <div className="text-xs font-semibold text-slate-800">Select Your Exam</div>
+          <div className="space-y-3" role="radiogroup" aria-label="Choose assessment exam">
+            <div className="text-sm font-semibold text-stone-800">Select Your Exam</div>
             {EXAM_OPTIONS.map((option) => {
               const isSelected = option.track === selectedTrack;
               return (
@@ -206,25 +223,29 @@ export function ExamView({
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => setSelectedTrack(option.track)}
-                  className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer flex items-start gap-3.5 ${
+                  className={`w-full text-left p-5 rounded-lg border transition-colors duration-150 cursor-pointer flex items-start gap-3.5 ${
                     isSelected
-                      ? 'bg-blue-50/70 border-blue-600 ring-1 ring-blue-600'
-                      : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-[#F5F2EB] border-blue-900 ring-1 ring-blue-900'
+                      : 'bg-[#FBF9F5] border-stone-200 hover:bg-[#F5F2EB]/70'
                   }`}
                 >
                   <span
-                    className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
-                      isSelected ? 'border-blue-700 bg-blue-700' : 'border-slate-400 bg-white'
+                    className={`mt-1 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                      isSelected ? 'border-blue-900 bg-blue-900' : 'border-stone-400 bg-white'
                     }`}
                   >
                     {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
                   </span>
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-slate-900">{option.title}</span>
-                      <span className="text-xs font-medium text-blue-700">{option.subtitle}</span>
+                      <span className="text-base font-semibold text-stone-900">
+                        {option.title}
+                      </span>
+                      <span className="text-[13px] font-medium text-blue-900">
+                        {option.subtitle}
+                      </span>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">{option.description}</p>
+                    <p className="text-sm text-stone-600 leading-relaxed">{option.description}</p>
                   </div>
                 </button>
               );
@@ -232,12 +253,12 @@ export function ExamView({
           </div>
 
           {/* Learner Name Input */}
-          <div className="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div className="p-5 rounded-lg bg-[#FBF9F5] border border-stone-200 space-y-3">
             <label
               htmlFor="exam-learner-name"
-              className="block text-sm font-semibold text-slate-900"
+              className="block text-[15px] font-semibold text-stone-900"
             >
-              Learner Name (Optional — for your Certificate)
+              Learner Name (Optional — for your completion record)
             </label>
             <input
               id="exam-learner-name"
@@ -245,30 +266,29 @@ export function ExamView({
               value={learnerName}
               onChange={(e) => onLearnerNameChange(e.target.value)}
               placeholder="e.g. Alex Morgan"
-              className="w-full max-w-md px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full max-w-md px-3.5 py-2.5 text-[15px] bg-white border border-stone-300 rounded-md text-stone-900 focus:outline-none focus:ring-2 focus:ring-blue-900"
             />
-            <div className="flex items-start gap-2 text-xs text-slate-600">
-              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 text-sm text-stone-600 leading-relaxed">
+              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-1" />
               <span>
-                Zero-Storage Privacy Notice: Your name, queries, and Certificate are held strictly
-                in temporary page memory and are never transmitted or saved to cookies,
-                localStorage, or any server. You can also edit your name right before printing or
-                downloading your Certificate.
+                Zero-Storage Privacy Notice: Your name, queries, and completion record remain
+                strictly in temporary page memory and are never transmitted or saved to cookies,
+                localStorage, or any server.
               </span>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <div className="text-xs text-slate-500">
+            <div className="text-sm text-stone-500">
               Automated grading verifies columns, row order, and cell values deterministically.
             </div>
             <button
               type="button"
               disabled={!engineReady}
               onClick={handleStartExam}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold text-white bg-blue-900 hover:bg-blue-950 disabled:opacity-50 transition-colors duration-150 cursor-pointer whitespace-nowrap"
             >
-              Start {selectedOption.title}
+              <span>Start {selectedOption.title}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -278,7 +298,7 @@ export function ExamView({
   }
 
   // =========================================================================
-  // PHASE 2: ACTIVE EXAM WORKSPACE (NO Q1-Q5 LABELS)
+  // PHASE 2: ACTIVE EXAM WORKSPACE
   // =========================================================================
   if (phase === 'active') {
     const activeBands: Array<{
@@ -307,25 +327,25 @@ export function ExamView({
     return (
       <div className="space-y-6">
         {/* Top Exam Status & Submit Bar */}
-        <section className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="text-xs font-medium text-slate-500">
-              Certification Exam · No Hints or Expected Output Shown
+        <section className="bg-white border border-stone-200 rounded-lg p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-0.5">
+            <div className="text-[13px] font-medium text-stone-500">
+              Practice Assessment · No Hints or Expected Output Shown
             </div>
-            <h1 className="text-lg sm:text-xl font-bold text-slate-900">
+            <h1 className="font-serif text-xl sm:text-2xl font-semibold text-stone-900">
               Challenge {activeIndex + 1} of {trackQuestions.length} — {activeQuestion.band}
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-mono tabular-nums text-slate-600">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="text-sm font-mono tabular-nums text-stone-600">
               {answeredCount} / {trackQuestions.length} edited
             </span>
             <button
               type="button"
               disabled={!engineReady || isGrading}
               onClick={handleSubmitExam}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer whitespace-nowrap"
             >
               <ClipboardCheck className="w-4 h-4" />
               {isGrading
@@ -339,13 +359,13 @@ export function ExamView({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           <aside className="md:col-span-5 lg:col-span-4 space-y-6">
             {/* Challenge Navigator */}
-            <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-4">
-              <div className="text-xs font-semibold text-slate-800">Challenge Navigator</div>
-              <div className="space-y-3">
+            <div className="bg-white border border-stone-200 rounded-lg p-5 space-y-4">
+              <div className="text-sm font-semibold text-stone-900">Challenge Navigator</div>
+              <div className="space-y-3.5">
                 {activeBands.map((section) => (
-                  <div key={section.label} className="space-y-1.5">
-                    <div className="text-xs text-slate-500 font-medium">{section.label}</div>
-                    <div className="grid grid-cols-5 gap-1.5">
+                  <div key={section.label} className="space-y-2">
+                    <div className="text-[13px] text-stone-500 font-medium">{section.label}</div>
+                    <div className="grid grid-cols-5 gap-2">
                       {section.items.map((item) => {
                         const isCurrent = item.index === activeIndex;
                         const edited = isQuestionModified(item.id, item.starter);
@@ -356,12 +376,12 @@ export function ExamView({
                             key={item.id}
                             type="button"
                             onClick={() => setActiveIndex(item.index)}
-                            className={`py-2 rounded-lg text-xs font-mono font-semibold tabular-nums border transition-colors cursor-pointer ${
+                            className={`py-2 rounded-md text-sm font-mono font-semibold tabular-nums border transition-colors duration-150 cursor-pointer ${
                               isCurrent
-                                ? 'bg-slate-900 border-slate-900 text-white'
+                                ? 'bg-stone-900 border-stone-900 text-white'
                                 : hasRun || edited
-                                ? 'bg-blue-50 border-blue-200 text-blue-900 hover:bg-blue-100'
-                                : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                                ? 'bg-[#F5F2EB] border-blue-900/40 text-blue-950 hover:bg-stone-200'
+                                : 'bg-[#FBF9F5] border-stone-200 text-stone-700 hover:bg-[#F5F2EB]'
                             }`}
                           >
                             {item.index + 1}
@@ -377,17 +397,17 @@ export function ExamView({
             <SchemaViewer activeTables={activeQuestion.activeTables} engineReady={engineReady} />
           </aside>
 
-          <div className="md:col-span-7 lg:col-span-8 space-y-5">
-            <article className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
-              <div className="text-xs font-medium text-blue-700">
+          <div className="md:col-span-7 lg:col-span-8 space-y-6">
+            <article className="bg-white border border-stone-200 rounded-lg p-6 sm:p-7 space-y-3">
+              <div className="text-[13px] font-semibold text-blue-900">
                 Challenge {activeIndex + 1} · {activeQuestion.band} · {activeQuestion.topic}
               </div>
-              <p className="text-base font-medium text-slate-900 leading-relaxed">
+              <p className="text-base sm:text-[17px] font-medium text-stone-900 leading-relaxed max-w-3xl">
                 {activeQuestion.prompt}
               </p>
-              <div className="pt-1 text-xs text-slate-600">
-                <span className="font-semibold text-slate-700">Expected columns: </span>
-                <span className="font-mono text-slate-800">
+              <div className="pt-2 border-t border-stone-100 text-sm text-stone-600">
+                <span className="font-semibold text-stone-800">Expected columns: </span>
+                <span className="font-mono text-stone-900">
                   {activeQuestion.expectedColumns.join(', ')}
                 </span>
               </div>
@@ -416,10 +436,10 @@ export function ExamView({
                 type="button"
                 disabled={activeIndex === 0}
                 onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-stone-700 bg-white border border-stone-300 hover:bg-[#F5F2EB] disabled:opacity-40 transition-colors duration-150 cursor-pointer"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                Previous Challenge
+                <ArrowLeft className="w-4 h-4" />
+                <span>Previous Challenge</span>
               </button>
 
               {activeIndex < trackQuestions.length - 1 ? (
@@ -428,20 +448,20 @@ export function ExamView({
                   onClick={() =>
                     setActiveIndex((prev) => Math.min(trackQuestions.length - 1, prev + 1))
                   }
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold text-white bg-stone-900 hover:bg-blue-900 transition-colors duration-150 cursor-pointer"
                 >
-                  Next Challenge
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Next Challenge</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               ) : (
                 <button
                   type="button"
                   disabled={!engineReady || isGrading}
                   onClick={handleSubmitExam}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 transition-colors duration-150 cursor-pointer"
                 >
-                  <ClipboardCheck className="w-3.5 h-3.5" />
-                  {isGrading ? 'Grading…' : 'Finish & Grade Exam'}
+                  <ClipboardCheck className="w-4 h-4" />
+                  <span>{isGrading ? 'Grading…' : 'Finish & Grade Exam'}</span>
                 </button>
               )}
             </div>
@@ -452,7 +472,7 @@ export function ExamView({
   }
 
   // =========================================================================
-  // PHASE 3: RESULTS & CERTIFICATE
+  // PHASE 3: RESULTS & INFORMAL COMPLETION RECORD
   // =========================================================================
   if (!summary) {
     return null;
@@ -498,34 +518,34 @@ export function ExamView({
   return (
     <div className="space-y-8">
       {/* Results Summary Header (hidden when printing certificate) */}
-      <section className="no-print bg-white border border-slate-200 rounded-xl p-6 space-y-6">
+      <section className="no-print bg-white border border-stone-200 rounded-lg p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {summary.awardedLevel ? (
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700">
+              <div className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-800">
                 <Award className="w-4 h-4" />
                 <span>
                   {summary.examTrack === 'full' && summary.advancedPassed
-                    ? 'Assessment Passed · Complete SQL Certificate Unlocked (All 3 Tiers)'
-                    : `Assessment Passed · ${summary.awardedLevel} SQL Certificate Unlocked`}
+                    ? 'Assessment Passed · Informal Complete SQL Completion Record Unlocked'
+                    : `Assessment Passed · Informal ${summary.awardedLevel} SQL Completion Record Unlocked`}
                 </span>
               </div>
             ) : (
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-800">
+              <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-800">
                 <AlertCircle className="w-4 h-4" />
                 <span>Keep Practising · Pass Threshold Not Yet Reached</span>
               </div>
             )}
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 tracking-tight">
               {summary.awardedLevel
                 ? summary.examTrack === 'full' && summary.advancedPassed
-                  ? 'Congratulations — You Earned the Complete SQL Certificate'
-                  : `Congratulations — You Earned the ${summary.awardedLevel} SQL Certificate`
+                  ? 'Congratulations — Complete SQL Completion Certificate'
+                  : `Congratulations — ${summary.awardedLevel} SQL Completion Certificate`
                 : 'Exam Results & Study Recommendations'}
             </h1>
-            <p className="text-sm text-slate-600 max-w-2xl">
+            <p className="text-[15px] text-stone-600 max-w-2xl leading-relaxed">
               {summary.awardedLevel
-                ? 'Your Certificate has been generated on-device below. You can update your name, print it, or download a PDF copy before closing this tab.'
+                ? 'Your informal educational completion record has been generated on-device below. It is not a recognised qualification or credential. You can update your name, print it, or download a PDF copy before closing this tab.'
                 : 'You did not reach the 3/5 threshold for this exam. Review the recommended Self-Study module below and retake the exam anytime.'}
             </p>
           </div>
@@ -533,10 +553,10 @@ export function ExamView({
           <button
             type="button"
             onClick={handleRetakeExam}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-stone-800 bg-[#F5F2EB] hover:bg-stone-200 border border-stone-300/80 transition-colors duration-150 cursor-pointer whitespace-nowrap"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Choose Another Exam / Retake
+            <RotateCcw className="w-4 h-4" />
+            <span>Choose Another Exam / Retake</span>
           </button>
         </div>
 
@@ -549,60 +569,60 @@ export function ExamView({
           {visibleBandSummaries.map((band) => (
             <div
               key={band.name}
-              className={`p-4 rounded-xl border space-y-2 ${
+              className={`p-5 rounded-lg border space-y-2 ${
                 band.passed
                   ? 'bg-emerald-50/60 border-emerald-200'
-                  : 'bg-slate-50 border-slate-200'
+                  : 'bg-[#FBF9F5] border-stone-200'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-700">{band.name}</span>
+                <span className="text-sm font-semibold text-stone-800">{band.name}</span>
                 <span
-                  className={`inline-flex items-center gap-1 text-xs font-semibold ${
-                    band.passed ? 'text-emerald-700' : 'text-slate-600'
+                  className={`inline-flex items-center gap-1.5 text-[13px] font-semibold ${
+                    band.passed ? 'text-emerald-800' : 'text-stone-600'
                   }`}
                 >
                   {band.passed ? (
                     <>
-                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <CheckCircle2 className="w-4 h-4" />
                       Passed
                     </>
                   ) : (
                     <>
-                      <XCircle className="w-3.5 h-3.5 text-slate-500" />
+                      <XCircle className="w-4 h-4 text-stone-500" />
                       Not Passed
                     </>
                   )}
                 </span>
               </div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-slate-900">
+              <div className="text-2xl font-bold font-mono tabular-nums text-stone-900">
                 {band.score} / 5
               </div>
-              <div className="text-xs text-slate-500">{band.requirement}</div>
+              <div className="text-[13px] text-stone-500">{band.requirement}</div>
             </div>
           ))}
         </div>
 
         {/* Supportive Study Recommendation if any band was missed */}
         {recommendedModules.length > 0 && (
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
-            <div className="text-sm font-semibold text-amber-950">
+          <div className="p-5 rounded-lg bg-[#F5F2EB] border border-stone-300 space-y-3">
+            <div className="text-base font-semibold text-stone-900">
               Recommended Self-Study Review
             </div>
-            <p className="text-xs text-amber-900 leading-relaxed">
+            <p className="text-sm text-stone-700 leading-relaxed">
               Review the interactive Self-Study modules below and practise the exercises before
               retaking your exam:
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               {recommendedModules.map((mod) => (
                 <button
                   key={mod.moduleId}
                   type="button"
                   onClick={() => onGoToCourseModule(mod.moduleId)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-950 bg-white border border-amber-300 hover:bg-amber-100 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold text-stone-900 bg-white border border-stone-300 hover:bg-stone-100 transition-colors cursor-pointer"
                 >
-                  Review {mod.moduleLabel}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Review {mod.moduleLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               ))}
             </div>
@@ -610,7 +630,7 @@ export function ExamView({
         )}
       </section>
 
-      {/* Unlocked On-Device Certificate */}
+      {/* Unlocked On-Device Informal Completion Record */}
       {summary.awardedLevel && (
         <CertificateCard
           summary={summary}
@@ -620,32 +640,32 @@ export function ExamView({
       )}
 
       {/* Challenge-by-Challenge Verification Breakdown (hidden when printing certificate) */}
-      <section className="no-print bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-900">
+      <section className="no-print bg-white border border-stone-200 rounded-lg overflow-hidden">
+        <div className="px-6 py-4 bg-[#F5F2EB] border-b border-stone-200 flex items-center justify-between">
+          <h2 className="font-serif text-lg font-semibold text-stone-900">
             Challenge-by-Challenge Verification
           </h2>
-          <span className="text-xs font-mono tabular-nums text-slate-500">
+          <span className="text-sm font-mono tabular-nums text-stone-600">
             {summary.evaluations.filter((e) => e.passed).length} / {summary.evaluations.length}{' '}
             passed
           </span>
         </div>
 
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-stone-200/70">
           {summary.evaluations.map((ev) => (
             <div
               key={ev.questionId}
-              className="px-5 py-3.5 flex flex-wrap items-start justify-between gap-3"
+              className="px-6 py-4 flex flex-wrap items-start justify-between gap-4"
             >
-              <div className="space-y-0.5 min-w-0 flex-1">
-                <div className="text-xs text-slate-500 font-mono">
+              <div className="space-y-1 min-w-0 flex-1">
+                <div className="text-[13px] text-stone-500 font-mono">
                   Challenge {ev.questionNumber} · {ev.band} · {ev.topic}
                 </div>
-                <div className="text-xs sm:text-sm text-slate-700">{ev.reason}</div>
+                <div className="text-sm sm:text-[15px] text-stone-800">{ev.reason}</div>
               </div>
               <span
-                className={`inline-flex items-center gap-1 text-xs font-semibold shrink-0 ${
-                  ev.passed ? 'text-emerald-700' : 'text-rose-700'
+                className={`inline-flex items-center gap-1.5 text-sm font-semibold shrink-0 ${
+                  ev.passed ? 'text-emerald-800' : 'text-rose-800'
                 }`}
               >
                 {ev.passed ? (

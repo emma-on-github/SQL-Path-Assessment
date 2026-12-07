@@ -154,55 +154,49 @@ export function CourseView({
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-      {/* LEFT HAND SIDE: Left-Aligned Module Header + Lessons + Schema & Sample Data + Smaller Switch Level Buttons */}
-      <aside className="md:col-span-5 lg:col-span-4 space-y-5">
-        {/* Module Header & Lessons Card */}
-        <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-5">
-          {/* Top Bar: All Levels + Total Count */}
-          <div className="flex items-center justify-between gap-2 text-xs">
+      {/* LEFT SIDEBAR: Module Header + Lessons + Schema & Sample Data + Compact Switch Level */}
+      <aside className="md:col-span-5 lg:col-span-4 space-y-6">
+        {/* Module Header & Lessons */}
+        <section className="bg-white border border-stone-200 rounded-lg p-6 space-y-5">
+          <div className="flex items-center justify-between gap-2 text-[13px]">
             <button
               type="button"
               onClick={onBackToHome}
-              className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:text-blue-900 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-semibold text-blue-900 hover:text-blue-950 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All Levels</span>
             </button>
-            <span className="font-mono tabular-nums text-slate-500">
+            <span className="font-mono tabular-nums text-stone-500">
               {totalCompletedCount} / {LESSONS.length} total
             </span>
           </div>
 
-          {/* Left-Aligned Active Module Header */}
           <div className="text-left space-y-2">
-            <h1 className="text-lg font-bold text-slate-900 tracking-tight leading-snug">
+            <h1 className="font-serif text-xl font-semibold text-stone-900 tracking-tight leading-snug">
               {activeModule.title}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              {activeModule.description}
-            </p>
+            <p className="text-sm text-stone-600 leading-relaxed">{activeModule.description}</p>
           </div>
 
-          {/* Level Progress Bar */}
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-700">Level Progress</span>
-              <span className="font-mono tabular-nums text-slate-700">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-[13px]">
+              <span className="font-medium text-stone-700">Level Progress</span>
+              <span className="font-mono tabular-nums text-stone-700">
                 {moduleCompletedCount} of {moduleLessons.length} ({moduleProgressPct}%)
               </span>
             </div>
-            <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
               <div
-                className="h-full bg-blue-600 transition-all duration-300"
+                className="h-full bg-blue-900 transition-all duration-200"
                 style={{ width: `${moduleProgressPct}%` }}
               />
             </div>
           </div>
 
-          {/* Module Lessons List */}
-          <nav aria-label="Module lessons" className="pt-2 border-t border-slate-100 space-y-2">
-            <div className="text-xs font-semibold text-slate-500">Lessons</div>
-            <ul className="space-y-2">
+          <nav aria-label="Module lessons" className="pt-4 border-t border-stone-200 space-y-2.5">
+            <div className="text-[13px] font-semibold text-stone-500">Lessons</div>
+            <ul className="space-y-1.5">
               {moduleLessons.map((lesson, idx) => {
                 const isActive = lesson.id === activeLesson.id;
                 const isDone = completedLessonIds.includes(lesson.id);
@@ -217,39 +211,41 @@ export function CourseView({
                     <button
                       type="button"
                       onClick={() => onSelectLesson(lesson.id)}
-                      className={`w-full text-left p-2.5 rounded-xl border flex items-center gap-3 transition-colors cursor-pointer ${
+                      className={`w-full text-left px-3 py-2.5 rounded-md border flex items-center gap-3 transition-colors duration-150 cursor-pointer ${
                         isActive
-                          ? 'bg-blue-50/70 border-blue-500'
-                          : 'bg-white border-slate-200 hover:bg-slate-50'
+                          ? 'bg-[#F5F2EB] border-stone-400'
+                          : 'bg-white border-stone-200/80 hover:bg-[#FBF9F5]'
                       }`}
                     >
                       <span
-                        className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold font-mono tabular-nums shrink-0 ${
+                        className={`w-6 h-6 rounded flex items-center justify-center text-xs font-semibold font-mono tabular-nums shrink-0 ${
                           isDone
-                            ? 'bg-emerald-600 text-white'
+                            ? 'bg-emerald-700 text-white'
                             : isActive
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-slate-100 text-slate-600'
+                            ? 'bg-blue-900 text-white'
+                            : 'bg-stone-100 text-stone-600'
                         }`}
                       >
-                        {isDone ? <CheckCircle2 className="w-4 h-4" /> : idx + 1}
+                        {isDone ? <CheckCircle2 className="w-3.5 h-3.5" /> : idx + 1}
                       </span>
 
                       <div className="min-w-0 flex-1">
                         <div
-                          className={`text-sm font-medium truncate ${
-                            isActive ? 'text-slate-900 font-semibold' : 'text-slate-800'
+                          className={`text-[15px] truncate ${
+                            isActive
+                              ? 'text-stone-900 font-semibold'
+                              : 'text-stone-800 font-medium'
                           }`}
                         >
                           {lesson.title}
                         </div>
                         <div
-                          className={`text-xs mt-0.5 ${
+                          className={`text-[13px] ${
                             isDone
-                              ? 'text-emerald-700 font-medium'
+                              ? 'text-emerald-800 font-medium'
                               : isActive
-                              ? 'text-blue-700 font-medium'
-                              : 'text-slate-500'
+                              ? 'text-blue-900 font-medium'
+                              : 'text-stone-500'
                           }`}
                         >
                           {statusLabel}
@@ -263,29 +259,28 @@ export function CourseView({
           </nav>
         </section>
 
-        {/* Schema & Sample Data Box */}
+        {/* Schema & Sample Data */}
         <SchemaViewer activeTables={activeLesson.activeTables} engineReady={engineReady} />
 
-        {/* Smaller Module Switcher Buttons Under Schema & Sample Data */}
-        <section className="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
-          <div className="text-xs font-semibold text-slate-500">
+        {/* Compact Switch Level Control */}
+        <section className="bg-white border border-stone-200 rounded-lg p-5 space-y-3">
+          <div className="text-[13px] font-semibold text-stone-500">
             Switch Level ({overallProgressPct}% overall)
           </div>
-          <div className="grid grid-cols-3 gap-1.5">
+          <div className="grid grid-cols-3 gap-2">
             {COURSE_MODULES.map((mod) => {
               const isSelected = mod.id === activeModuleId;
-              const shortLabel =
-                mod.level === 'Intermediate' ? 'Intermed.' : mod.level;
+              const shortLabel = mod.level === 'Intermediate' ? 'Intermed.' : mod.level;
 
               return (
                 <button
                   key={mod.id}
                   type="button"
                   onClick={() => onSelectModule(mod.id)}
-                  className={`px-2.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap truncate ${
+                  className={`px-3 py-2 rounded-md text-[13px] font-semibold border transition-colors duration-150 cursor-pointer whitespace-nowrap truncate ${
                     isSelected
-                      ? 'bg-blue-600 border-blue-600 text-white'
-                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-blue-900 border-blue-900 text-white'
+                      : 'bg-[#FBF9F5] border-stone-200 text-stone-700 hover:bg-[#F5F2EB]'
                   }`}
                   title={mod.title}
                 >
@@ -297,59 +292,58 @@ export function CourseView({
         </section>
       </aside>
 
-      {/* RIGHT HAND SIDE: Lesson Concept Card + Practice Task & query.sql Sandbox */}
+      {/* RIGHT STUDIO WORKSPACE: Concept Card + Hands-On Exercise */}
       <div className="md:col-span-7 lg:col-span-8 space-y-6">
-        {/* Short Concept Card */}
-        <article className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 mb-1.5">
-                <BookOpen className="w-4 h-4" />
+        <article className="bg-white border border-stone-200 rounded-lg p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-stone-200">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 text-[13px] font-semibold text-blue-900">
+                <BookOpen className="w-4 h-4 shrink-0" />
                 <span>
                   Lesson {activeLessonIndexInModule + 1} of {moduleLessons.length}
                 </span>
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 tracking-tight text-balance">
                 {activeLesson.title}
               </h2>
             </div>
 
             {completedLessonIds.includes(activeLesson.id) && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-emerald-800">
                 <CheckCircle2 className="w-4 h-4" />
                 Completed
               </span>
             )}
           </div>
 
-          <p className="text-base text-slate-700 leading-relaxed">{activeLesson.explanation}</p>
+          <p className="text-base text-stone-700 leading-relaxed max-w-3xl">
+            {activeLesson.explanation}
+          </p>
 
-          {/* Formatted SQL Syntax Example */}
-          <div>
-            <div className="text-xs font-semibold text-slate-600 mb-1.5">Syntax Example</div>
-            <pre className="p-4 rounded-xl bg-slate-950 text-slate-100 text-sm font-mono overflow-x-auto leading-relaxed">
+          <div className="space-y-2">
+            <div className="text-[13px] font-semibold text-stone-600">Syntax Example</div>
+            <pre className="p-4 rounded-md bg-stone-900 text-stone-100 text-sm font-mono overflow-x-auto leading-relaxed">
               <code>{activeLesson.syntaxExample}</code>
             </pre>
           </div>
 
-          {/* Practical Tip */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <Lightbulb className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
-            <div className="text-sm text-slate-700 leading-relaxed">
-              <span className="font-semibold text-slate-900 block mb-0.5">Practical Tip</span>
+          <div className="p-4 sm:p-5 rounded-md bg-[#F5F2EB] border border-stone-200 flex items-start gap-3">
+            <Lightbulb className="w-4 h-4 text-blue-900 shrink-0 mt-1" />
+            <div className="text-[15px] text-stone-700 leading-relaxed">
+              <span className="font-semibold text-stone-900 block mb-0.5">Practical Tip</span>
               {activeLesson.practicalTip}
             </div>
           </div>
         </article>
 
-        {/* Practice Task Card */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <div className="space-y-1.5">
-            <h3 className="text-lg font-bold text-slate-900">Hands-On Exercise</h3>
-            <p className="text-base text-slate-700 leading-relaxed">{activeLesson.prompt}</p>
+        <section className="bg-white border border-stone-200 rounded-lg p-6 sm:p-8 space-y-5">
+          <div className="space-y-2">
+            <h3 className="font-serif text-xl font-semibold text-stone-900">Hands-On Exercise</h3>
+            <p className="text-base text-stone-700 leading-relaxed max-w-3xl">
+              {activeLesson.prompt}
+            </p>
           </div>
 
-          {/* Interactive SQL Sandbox */}
           <SqlSandbox
             key={activeLesson.id}
             query={currentQuery}
@@ -366,9 +360,8 @@ export function CourseView({
           />
         </section>
 
-        {/* Next Step Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-          <div className="text-sm text-slate-500">
+          <div className="text-[15px] text-stone-500">
             {completedLessonIds.includes(activeLesson.id)
               ? 'Exercise complete. Proceed whenever you are ready.'
               : 'Run your query to verify it matches the Expected Output.'}
@@ -376,11 +369,11 @@ export function CourseView({
           <button
             type="button"
             onClick={handleGoToNextLesson}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold text-white bg-stone-900 hover:bg-blue-900 transition-colors duration-150 cursor-pointer whitespace-nowrap"
           >
             {nextLesson
               ? `Next: Lesson ${nextLesson.number} — ${nextLesson.title}`
-              : 'Proceed to Certification Exam'}
+              : 'Proceed to Practice Exam'}
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

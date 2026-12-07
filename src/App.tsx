@@ -13,8 +13,8 @@ type EngineStatus = 'loading' | 'ready' | 'error';
 
 const NAV_ITEMS: Array<{ id: AppView; label: string }> = [
   { id: 'home', label: 'Home' },
-  { id: 'course', label: 'Self-Study Course' },
-  { id: 'exam', label: 'Certification Exam' },
+  { id: 'course', label: 'Course' },
+  { id: 'exam', label: 'Exam' },
   { id: 'cheat-sheet', label: 'Cheat Sheet' },
   { id: 'privacy', label: 'Privacy' },
 ];
@@ -55,14 +55,14 @@ export default function App() {
   // Dynamically update document <title> to match active view and module
   useEffect(() => {
     if (activeView === 'home') {
-      document.title = 'SQL Path Assessment — Free Self-Study SQL Course & Certification';
+      document.title = 'SQL Path Assessment — Free Self-Study SQL Course & Assessment';
     } else if (activeView === 'course') {
       const mod = COURSE_MODULES.find((m) => m.id === activeModuleId);
       document.title = mod
         ? `SQL Path Assessment — Self-Study Course · ${mod.title}`
         : 'SQL Path Assessment — Self-Study Course';
     } else if (activeView === 'exam') {
-      document.title = 'SQL Path Assessment — Certification Exam';
+      document.title = 'SQL Path Assessment — Practice Exam';
     } else if (activeView === 'cheat-sheet') {
       document.title = 'SQL Path Assessment — Cheat Sheet';
     } else {
@@ -87,38 +87,31 @@ export default function App() {
     setActiveView('course');
   };
 
-  const statusPillText =
+  const statusText =
     engineStatus === 'ready'
       ? 'SQLite WebAssembly ready'
       : engineStatus === 'loading'
-      ? 'Loading SQLite WebAssembly…'
-      : 'SQLite WebAssembly offline';
-
-  const statusPillClasses =
-    engineStatus === 'ready'
-      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-      : engineStatus === 'loading'
-      ? 'bg-slate-100 border-slate-200 text-slate-700'
-      : 'bg-rose-50 border-rose-200 text-rose-800';
+      ? 'Initialising SQLite WebAssembly…'
+      : 'SQLite WebAssembly unavailable';
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Top Bar (3-zone layout, hidden when printing certificate) */}
-      <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 sm:gap-8">
-          {/* Zone 1: Enlarged Brand Wordmark */}
+    <div className="min-h-screen flex flex-col bg-[#FBF9F5] text-stone-900">
+      {/* Top Bar: Clean 3-zone Editorial Studio navigation */}
+      <header className="no-print sticky top-0 z-30 bg-[#FBF9F5]/95 backdrop-blur border-b border-stone-200/90">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sm:gap-8">
+          {/* Zone 1: Editorial Serif Brand Wordmark */}
           <button
             type="button"
             onClick={() => setActiveView('home')}
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer leading-none"
+            className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-stone-900 whitespace-nowrap shrink-0 cursor-pointer leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-900 rounded"
           >
             SQL Path Assessment
           </button>
 
-          {/* Zone 2: Navigation Links */}
+          {/* Zone 2: Clean Typography Nav Links */}
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-5 sm:gap-6 overflow-x-auto text-sm font-medium"
+            className="flex items-center gap-6 sm:gap-7 overflow-x-auto text-[15px] font-medium"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeView === item.id;
@@ -127,10 +120,10 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveView(item.id)}
-                  className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`py-1 border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-900 ${
                     isActive
-                      ? 'border-blue-700 text-slate-900 font-semibold'
-                      : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
+                      ? 'border-blue-900 text-stone-900 font-semibold'
+                      : 'border-transparent text-stone-600 hover:text-stone-900 hover:border-stone-300'
                   }`}
                 >
                   {item.label}
@@ -139,33 +132,39 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Primary Action */}
+          {/* Zone 3: Single Primary Action */}
           <div className="shrink-0">
             <button
               type="button"
               onClick={() => setActiveView('exam')}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold text-white bg-blue-900 hover:bg-blue-950 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900"
             >
               <Award className="w-4 h-4 shrink-0" />
-              <span>Certification Exam</span>
+              <span>Start Exam</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Grey Canvas Status Strip between Header and Content */}
-      <div className="no-print max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-medium whitespace-nowrap ${statusPillClasses}`}
-          >
-            {engineStatus === 'ready' && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />}
-            <span>{statusPillText}</span>
-          </span>
+      {/* Unboxed Editorial Studio Status Line */}
+      <div className="no-print max-w-7xl w-full mx-auto px-5 sm:px-8 pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-stone-500">
+          <div className="flex flex-wrap items-center gap-2">
+            {engineStatus === 'ready' && (
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+            )}
+            <span className={engineStatus === 'error' ? 'text-rose-700 font-medium' : 'text-stone-700 font-medium'}>
+              {statusText}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>Client-side studio</span>
+            <span aria-hidden="true">·</span>
+            <span>Informal educational assessment</span>
+          </div>
         </div>
 
         {engineStatus === 'error' && (
-          <div className="mt-3 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm">
+          <div className="mt-3 p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 text-sm">
             <span className="font-semibold mr-1.5">WebAssembly Engine Unavailable:</span>
             {engineError ?? 'Could not download sql-wasm.js from CDN. Check network access.'}
           </div>
@@ -173,7 +172,7 @@ export default function App() {
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 pb-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 pt-6 pb-14">
         {activeView === 'home' && (
           <HomeView
             completedLessonIds={completedLessonIds}
@@ -211,21 +210,28 @@ export default function App() {
         {activeView === 'privacy' && <PrivacyView />}
       </main>
 
-      {/* Footer */}
-      <footer className="no-print border-t border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-4 text-sm text-slate-600">
-          <div className="flex items-start gap-2.5 leading-relaxed text-slate-600">
+      {/* Editorial Studio Footer */}
+      <footer className="no-print border-t border-stone-200 bg-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-7 space-y-5 text-[15px] text-stone-600">
+          <div className="flex items-start gap-3 leading-relaxed">
             <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-1" />
-            <p>
-              <span className="font-semibold text-slate-800">
-                Zero-Storage UK GDPR Privacy Notice:
-              </span>{' '}
-              SQL runs locally in your browser via SQLite WebAssembly. Lesson progress, exam
-              answers, and optional learner names stay strictly in temporary page memory and are
-              never saved to cookies, local storage, or any backend server.
-            </p>
+            <div className="space-y-1.5">
+              <p>
+                <span className="font-semibold text-stone-900">
+                  Zero-Storage UK GDPR Privacy Notice:
+                </span>{' '}
+                SQL runs locally in your browser via SQLite WebAssembly. Lesson progress, exam
+                answers, and optional learner names stay strictly in temporary page memory and are
+                never saved to cookies, local storage, or any backend server.
+              </p>
+              <p className="text-sm text-stone-500">
+                <span className="font-semibold text-stone-700">Educational Notice:</span>{' '}
+                Certificates issued by SQL Path Assessment are informal educational completion
+                records for self-study practice and are not a recognised qualification or credential.
+              </p>
+            </div>
           </div>
-          <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-500">
+          <div className="pt-4 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-stone-500">
             <span>SQL Path Assessment · Created by Emma Hicks</span>
             <span>Client-Side Execution · Zero Backend User Storage</span>
           </div>

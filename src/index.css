@@ -9,11 +9,18 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    font-size: 17px;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #fbf9f5;
+    color: #1c1917;
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  code, pre, textarea.sql-editor {
+  code,
+  pre,
+  textarea.sql-editor {
     font-family: var(--font-mono);
   }
 }
@@ -34,7 +41,7 @@
 
   .print-only-certificate {
     box-shadow: none !important;
-    border-color: #cbd5e1 !important;
+    border-color: #d6d3d1 !important;
     margin: 0 auto !important;
     width: 100% !important;
     max-width: 100% !important;
