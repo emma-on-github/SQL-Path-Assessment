@@ -231,8 +231,11 @@ export default function App() {
               </p>
             </div>
           </div>
-          <div className="pt-4 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-stone-500">
-            <span>SQL Path Assessment · Created by Emma Hicks</span>
+          <div className="pt-4 border-t border-stone-200/80 flex flex-col sm:flex-row items-center sm:items-start justify-between gap-2 text-sm text-stone-500">
+            <div className="flex flex-col items-center sm:items-start gap-0.5">
+              <span>SQL Path Assessment · Created by Emma Hicks</span>
+              <span>Built with Google AI Studio</span>
+            </div>
             <span>Client-Side Execution · Zero Backend User Storage</span>
           </div>
         </div>
